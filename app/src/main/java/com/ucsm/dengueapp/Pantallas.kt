@@ -8,6 +8,7 @@ import android.graphics.ImageDecoder
 import android.net.Uri
 import android.webkit.WebChromeClient
 import android.webkit.WebView
+import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -669,52 +670,6 @@ fun PantallaVideos(onAbrir: (Video) -> Unit, onVolver: () -> Unit) {
                 }
             }
         }
-    }
-}
-
-@Composable
-fun YouTubeEmbebido(youtubeId: String, modifier: Modifier = Modifier) {
-    AndroidView(
-        modifier = modifier,
-        factory = { ctx ->
-            WebView(ctx).apply {
-                settings.javaScriptEnabled = true
-                settings.domStorageEnabled = true
-                webChromeClient = WebChromeClient()
-                val html = """
-                    <html><body style="margin:0;background:#000">
-                    <iframe width="100%" height="100%" style="border:0"
-                        src="https://www.youtube.com/embed/$youtubeId?playsinline=1&rel=0"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen></iframe>
-                    </body></html>
-                """.trimIndent()
-                loadDataWithBaseURL("https://www.youtube.com", html, "text/html", "utf-8", null)
-            }
-        },
-        onRelease = { it.destroy() }
-    )
-}
-
-@Composable
-fun PantallaVideo(video: Video, onVolver: () -> Unit) {
-    val context = LocalContext.current
-    LaunchedEffect(video.id) { UsageLog.registrarVideo(context, video.id) }
-    Pagina(video.titulo, onVolver) {
-        YouTubeEmbebido(
-            video.youtubeId,
-            Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(16.dp))
-        )
-        OutlinedButton(
-            onClick = {
-                context.startActivity(
-                    Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/watch?v=${video.youtubeId}"))
-                )
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) { Text("Si no carga, abrir en YouTube") }
-        Text("Fuente: ${video.fuente}", style = MaterialTheme.typography.bodySmall)
     }
 }
 
