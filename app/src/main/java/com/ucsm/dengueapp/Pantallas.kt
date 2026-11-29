@@ -810,6 +810,7 @@ fun PantallaMosquito(onVolver: () -> Unit, onChecklist: () -> Unit) {
     var bitmap by remember { mutableStateOf<Bitmap?>(null) }
     var resultado by remember { mutableStateOf<Prediccion?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
+    var analizando by remember { mutableStateOf(false) }
 
     val tomarFoto = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
         if (ok) fotoUri = pendiente
@@ -821,6 +822,8 @@ fun PantallaMosquito(onVolver: () -> Unit, onChecklist: () -> Unit) {
     LaunchedEffect(fotoUri) {
         val uri = fotoUri ?: return@LaunchedEffect
         val modelo = clasificador ?: return@LaunchedEffect
+        analizando = true
+        resultado = null
         try {
             val (bmp, pred) = withContext(Dispatchers.Default) {
                 val b = cargarBitmap(context, uri)
@@ -834,53 +837,36 @@ fun PantallaMosquito(onVolver: () -> Unit, onChecklist: () -> Unit) {
             throw e
         } catch (e: Exception) {
             error = "No se pudo analizar la imagen: ${e.message}"
+        } finally {
+            analizando = false
         }
     }
-
-    val alerta = resultado?.let { esAlertaAedes(it) } == true
 
     Pagina("Identificar mosquito", onVolver) {
         AvisoCard("FUNCIÓN EXPERIMENTAL: el resultado es solo orientativo y no confirma la presencia de Aedes aegypti.")
         carga.exceptionOrNull()?.let {
             AvisoCard("No se pudo cargar el modelo: ${it.javaClass.simpleName}: ${it.message}")
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Button(
-                onClick = {
-                    val uri = nuevaUriFoto(context)
-                    pendiente = uri
-                    tomarFoto.launch(uri)
-                },
-                enabled = clasificador != null,
-                modifier = Modifier.weight(1f).heightIn(min = 56.dp)
-            ) {
-                Icon(Icons.Filled.CameraAlt, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text("Tomar foto")
+
+        MarcoFoto(bitmap = bitmap, analizando = analizando, resultado = resultado)
+
+        OpcionesFoto(
+            habilitado = clasificador != null && !analizando,
+            onTomar = {
+                val uri = nuevaUriFoto(context)
+                pendiente = uri
+                tomarFoto.launch(uri)
+            },
+            onGaleria = {
+                elegirFoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             }
-            OutlinedButton(
-                onClick = {
-                    elegirFoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                },
-                enabled = clasificador != null,
-                modifier = Modifier.weight(1f).heightIn(min = 56.dp)
-            ) { Text("Galería") }
-        }
-        bitmap?.let {
-            Image(
-                bitmap = it.asImageBitmap(),
-                contentDescription = "Foto analizada",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 300.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .then(
-                        if (alerta) Modifier.border(4.dp, AlertaRoja, RoundedCornerShape(16.dp))
-                        else Modifier
-                    )
-            )
-        }
+        )
+
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         resultado?.let { TarjetaResultado(it, onChecklist) }
+
+        if (resultado == null || resultado?.let { it.confianza < UMBRAL } == true) {
+            ConsejosFoto()
+        }
     }
 }
