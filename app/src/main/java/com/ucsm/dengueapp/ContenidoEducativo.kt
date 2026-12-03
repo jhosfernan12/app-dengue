@@ -86,26 +86,59 @@ object Contenido {
                 "Náuseas, vómitos o pérdida de apetito",
                 "Enrojecimiento de la piel o sarpullido"
             )
+        ),
+        SeccionInfo(
+            titulo = "Del huevo al mosquito: las larvas",
+            contenido = listOf(
+                "El mosquito pasa por 4 etapas: huevo, larva, pupa y mosquito adulto. Las tres primeras ocurren dentro del agua.",
+                "Las larvas son gusanitos muy pequeños (de unos pocos milímetros) que nadan en el agua con movimientos de \"latigazo\" y suben a la superficie a respirar.",
+                "Cuando el clima es cálido, de huevo a mosquito adulto pueden pasar aproximadamente 7 a 10 días.",
+                "Por eso eliminar las larvas es la forma más eficaz de evitar que nazcan nuevos mosquitos."
+            )
         )
     )
 
+    // Fuente: CDC, "Síntomas del dengue y pruebas de detección" (cdc.gov/dengue/es), consultado el 3/12/2026.
+    // VALIDAR con Enfermería.
     val signosAlarma = listOf(
         SeccionInfo(
-            titulo = "Signos de alarma (acude de inmediato a un establecimiento de salud)",
+            titulo = "Signos de alarma del dengue grave (acude de inmediato a un establecimiento de salud)",
             contenido = listOf(
-                "Dolor abdominal intenso y continuo",
-                "Vómitos persistentes (más de 3 en 1 hora o más de 6 en 6 horas)",
-                "Sangrado de encías, nariz, orina o heces",
-                "Somnolencia o irritabilidad excesiva (especialmente en niños)",
+                "Sangrado por la nariz o las encías",
+                "Dolor o sensibilidad en el abdomen (estómago)",
+                "Vómitos frecuentes: 3 veces o más en 24 horas",
+                "Vómitos con sangre",
+                "Sangre en las heces",
+                "Cansancio extremo, inquietud o irritabilidad"
+            )
+        ),
+        SeccionInfo(
+            titulo = "¿Cuándo aparecen?",
+            contenido = listOf(
+                "Los signos de alarma suelen empezar entre 24 y 48 horas después de que desaparece la fiebre.",
+                "Que baje la fiebre NO significa que ya estés recuperado: sigue atento durante esos días.",
+                "El dengue puede empeorar en pocas horas."
+            )
+        ),
+        SeccionInfo(
+            titulo = "¿Qué hacer?",
+            contenido = listOf(
+                "Si tú o alguien de tu familia tiene cualquiera de estos signos, ve de inmediato al centro médico o a la sala de emergencias más cercana.",
+                "El dengue grave es una emergencia médica y puede requerir atención inmediata u hospitalización.",
+                "Puede causar shock, sangrado interno e incluso la muerte. No esperes a que empeore."
+            )
+        ),
+        SeccionInfo(
+            titulo = "Otras señales de urgencia (OPS/OMS)",
+            contenido = listOf(
                 "Dificultad para respirar",
-                "Piel fría o pálida, o sensación de mareo al levantarse",
-                "Disminución importante de la orina"
+                "Piel fría o pálida, o mareo al levantarse",
+                "Muy poca orina"
             )
         ),
         SeccionInfo(
             titulo = "Importante",
             contenido = listOf(
-                "Estos signos pueden indicar dengue grave. No esperes a que empeore.",
                 "Si tienes fiebre y vives o viajaste a una zona con dengue, consulta temprano.",
                 "Evita automedicarte con aspirina o ibuprofeno (pueden aumentar el riesgo de sangrado). Usa solo paracetamol si es necesario y siguiendo indicación médica."
             )
@@ -119,6 +152,18 @@ object Contenido {
                 "El Aedes aegypti pone sus huevos en recipientes con agua limpia y estancada.",
                 "Los principales criaderos están dentro y alrededor de la casa: baldes, tanques, floreros, bebederos, llantas, botellas, platos de macetas, etc.",
                 "Los huevos pueden resistir la sequía varios meses y eclosionar cuando vuelve a haber agua."
+            )
+        ),
+        SeccionInfo(
+            titulo = "Las larvas: cómo reconocerlas y eliminarlas",
+            contenido = listOf(
+                "Mira el agua de baldes, tanques, floreros, bebederos y llantas: si ves puntitos o \"gusanitos\" que se mueven al agitar el recipiente, son larvas y ahí hay un criadero.",
+                "Las larvas necesitan agua estancada: sin agua no sobreviven. Vaciar, escobillar y secar el recipiente las elimina.",
+                "Frota con escobilla las paredes del recipiente: ahí quedan pegados los huevos, aunque ya no veas agua.",
+                "Lava y cambia el agua de los recipientes que uses con frecuencia (al menos una vez por semana) y manténlos tapados.",
+                "Si el agua no se puede eliminar, consulta a tu establecimiento de salud: allí te orientan sobre larvicidas autorizados (como el abate) y su uso seguro.",
+                "Si ves larvas, no es una emergencia médica: es una señal para actuar en tu casa. Los signos de alarma del dengue se identifican en las personas, no en el agua.",
+                "En la función \"Identificar mosquito\" puedes fotografiar las larvas: la app te dirá si PARECEN larvas de mosquito (resultado orientativo, no es una confirmación)."
             )
         ),
         SeccionInfo(
@@ -160,15 +205,16 @@ object Contenido {
         Etapa(
             nombre = "Etapa 2: fase crítica",
             nombreCorto = "Crítica",
-            cuando = "Cuando la fiebre empieza a bajar (suele ser entre el día 3 y el 7 de la enfermedad)",
-            resumen = "Es el momento más delicado. Que baje la fiebre NO significa que ya pasó el peligro.",
+            cuando = "Cuando la fiebre empieza a bajar y en los días siguientes (suele ser entre el día 3 y el 7 de la enfermedad)",
+            resumen = "Es el momento más delicado. Que baje la fiebre NO significa que ya pasó el peligro: los signos de alarma suelen empezar 24 a 48 horas después de que desaparece la fiebre.",
             quePasa = listOf(
-                "La fiebre baja, pero pueden aparecer signos de alarma.",
-                "Dolor abdominal intenso y continuo",
-                "Vómitos persistentes",
-                "Sangrado de encías, nariz, orina o heces",
-                "Mucho sueño, irritabilidad o decaimiento",
-                "Piel fría o pálida, mareo al levantarse, muy poca orina",
+                "La fiebre baja, pero pueden aparecer signos de alarma:",
+                "Sangrado por la nariz o las encías",
+                "Dolor o sensibilidad en el abdomen",
+                "Vómitos frecuentes (3 veces o más en 24 horas)",
+                "Vómitos con sangre",
+                "Sangre en las heces",
+                "Cansancio extremo, inquietud o irritabilidad",
                 "Esta fase suele durar uno o dos días."
             ),
             queHacer = listOf(

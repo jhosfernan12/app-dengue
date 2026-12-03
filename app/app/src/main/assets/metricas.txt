@@ -1,0 +1,17 @@
+              precision    recall  f1-score   support
+
+       Aedes      1.000     0.984     0.992        61
+       Larva      0.986     1.000     0.993        68
+        Otro      1.000     0.990     0.995       103
+OtroMosquito      0.990     1.000     0.995       103
+
+    accuracy                          0.994       335
+   macro avg      0.994     0.993     0.994       335
+weighted avg      0.994     0.994     0.994       335
+
+[[ 60   0   0   1]
+ [  0  68   0   0]
+ [  0   1 102   0]
+ [  0   0   0 103]]
+Larvas de prueba (fotos reales de celular): 0/0 reconocidas como Larva
+Larvas de prueba (microscopio): 68/68 reconocidas como Larva

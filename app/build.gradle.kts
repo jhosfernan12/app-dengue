@@ -12,8 +12,8 @@ android {
         applicationId = "com.ucsm.dengueapp"
         minSdk = 28
         targetSdk = 36
-        versionCode = 17
-        versionName = "1.9.4"
+        versionCode = 20
+        versionName = "1.9.7"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

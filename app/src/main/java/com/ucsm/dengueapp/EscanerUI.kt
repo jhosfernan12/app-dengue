@@ -102,6 +102,7 @@ fun MarcoFoto(bitmap: Bitmap?, analizando: Boolean, resultado: Prediccion?) {
     val colorBorde: Color? = when {
         resultado == null -> null
         esAlertaAedes(resultado) -> AlertaRoja
+        esLarva(resultado) -> Color(0xFFD98A00)
         seguro && resultado.etiqueta == "OtroMosquito" -> Color(0xFFD98A00)
         else -> null
     }
@@ -202,6 +203,7 @@ fun MarcoFoto(bitmap: Bitmap?, analizando: Boolean, resultado: Prediccion?) {
                 } else if (resultado != null) {
                     val (texto, fondo) = when {
                         esAlertaAedes(resultado) -> "Probable Aedes" to AlertaRoja
+                        esLarva(resultado) -> "Larvas detectadas" to Color(0xFFB26A00)
                         seguro && resultado.etiqueta == "OtroMosquito" -> "Otro mosquito" to Color(0xFFB26A00)
                         seguro && resultado.etiqueta == "Otro" -> "No es un mosquito" to Color(0xFF5B6B7F)
                         else -> "Sin resultado claro" to Color(0xFF5B6B7F)

@@ -610,10 +610,13 @@ fun PantallaInfoGeneral(onVolver: () -> Unit) {
 @Composable
 fun PantallaSignosAlarma(onVolver: () -> Unit) {
     Pagina("Signos de alarma", onVolver) {
-        Ilustracion(R.drawable.img_fiebre, "Ilustración de un termómetro que marca fiebre alta")
+        TarjetaTiempoAlarma()
         BotonEscuchar(textoDe(Contenido.signosAlarma))
-        AvisoCard("Ante cualquier signo de alarma, acude de inmediato a un establecimiento de salud.")
-        SeccionInformativa(Contenido.signosAlarma)
+        CuadriculaSignosAlarma()
+        AvisoCard("Ante cualquier signo de alarma, acude de inmediato a un establecimiento de salud. El dengue grave es una emergencia.")
+        // Los 6 signos y el tiempo ya se muestran arriba; aquí van "¿Qué hacer?", otras señales e importante.
+        SeccionInformativa(Contenido.signosAlarma.drop(2))
+        InfografiaSignosAlarma()
     }
 }
 
@@ -621,6 +624,12 @@ fun PantallaSignosAlarma(onVolver: () -> Unit) {
 fun PantallaPrevencion(onVolver: () -> Unit) {
     Pagina("Prevención en el hogar", onVolver) {
         Ilustracion(R.drawable.img_criadero, "Ilustración de un balde con agua acumulada, un posible criadero")
+        FotoBanner(
+            R.drawable.larvas_01_agua,
+            "Fotografía de larvas de mosquito colgadas de la superficie del agua en un vaso",
+            pie = "Larvas de mosquito: cuelgan de la superficie del agua para respirar",
+            alto = 200.dp
+        )
         BotonEscuchar(textoDe(Contenido.prevencion))
         SeccionInformativa(Contenido.prevencion)
     }
@@ -792,9 +801,63 @@ fun TarjetaNormal(r: Prediccion) {
     }
 }
 
+/** El modelo cree que la foto muestra larvas (con suficiente seguridad). */
+fun esLarva(p: Prediccion): Boolean = p.etiqueta == "Larva" && p.confianza >= UMBRAL
+
+/** Larvas: hay agua estancada con larvas, es decir, un posible criadero. */
+@Composable
+fun TarjetaLarva(onCriaderos: () -> Unit) {
+    val c = MaterialTheme.colorScheme
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = AmbarClaro),
+        border = BorderStroke(3.dp, Color(0xFFD98A00))
+    ) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Icon(Icons.Filled.Warning, contentDescription = null, tint = AmbarOscuro, modifier = Modifier.size(34.dp))
+                Text(
+                    "SÍ: PARECEN LARVAS DE MOSQUITO",
+                    modifier = Modifier.weight(1f),
+                    color = AmbarOscuro,
+                    fontWeight = FontWeight.ExtraBold,
+                    style = MaterialTheme.typography.titleLarge
+                )
+            }
+            Text(
+                "Las larvas viven en agua estancada: es probable que ahí haya un criadero de mosquitos.",
+                color = AmbarOscuro
+            )
+            Text(
+                "Esto NO confirma de qué mosquito son, pero es una señal para actuar.",
+                color = AmbarOscuro,
+                fontWeight = FontWeight.Bold
+            )
+            Text("Qué hacer ahora:", color = AmbarOscuro, fontWeight = FontWeight.Bold)
+            Vineta("Vacía el recipiente, frota las paredes y vuelve a llenarlo solo si lo necesitas.", AmbarOscuro)
+            Vineta("Si no lo usas, voltéalo o elimínalo. Si lo usas, tápalo bien.", AmbarOscuro)
+            Vineta("Revisa otros recipientes con agua en tu casa.", AmbarOscuro)
+            Button(
+                onClick = onCriaderos,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+            ) { Text("Hacer mi control de criadero", fontWeight = FontWeight.Bold) }
+            Text(
+                "Resultado orientativo de una función experimental. No es una identificación entomológica ni una notificación oficial.",
+                color = AmbarOscuro,
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+    }
+}
+
 @Composable
 fun TarjetaResultado(r: Prediccion, onCriaderos: () -> Unit) {
-    if (esAlertaAedes(r)) TarjetaAlerta(r, onCriaderos) else TarjetaNormal(r)
+    when {
+        esAlertaAedes(r) -> TarjetaAlerta(r, onCriaderos)
+        esLarva(r) -> TarjetaLarva(onCriaderos)
+        else -> TarjetaNormal(r)
+    }
 }
 
 @Composable
