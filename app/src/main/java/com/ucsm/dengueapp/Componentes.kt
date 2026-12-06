@@ -178,6 +178,7 @@ fun FotoBanner(
             .fillMaxWidth()
             .height(alto)
             .clip(RoundedCornerShape(24.dp))
+            .ampliable(recurso, descripcion, pie)
     ) {
         Image(
             painter = painterResource(recurso),

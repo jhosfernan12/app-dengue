@@ -134,6 +134,7 @@ private fun TarjetaSigno(numero: Int, signo: SignoAlarma, modifier: Modifier = M
                         .fillMaxWidth()
                         .aspectRatio(1f)
                         .background(Color(0xFFF8E0BE))
+                        .ampliable(signo.imagen, signo.titulo, "Dibujo recortado de la infografía del CDC (cdc.gov/dengue/es)")
                 )
                 Box(
                     modifier = Modifier
@@ -187,6 +188,7 @@ fun InfografiaSignosAlarma() {
                 .aspectRatio(1f)
                 .clip(RoundedCornerShape(16.dp))
                 .background(Color(0xFFF8E0BE))
+                .ampliable(R.drawable.signos_alarma_cdc, "Signos de alarma del dengue grave", "Infografía: CDC (cdc.gov/dengue/es)")
         )
         Text(
             "Infografía: CDC (cdc.gov/dengue/es)",

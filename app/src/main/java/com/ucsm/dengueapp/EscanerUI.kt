@@ -185,7 +185,16 @@ fun MarcoFoto(bitmap: Bitmap?, analizando: Boolean, resultado: Prediccion?) {
                     bitmap = imagen,
                     contentDescription = "Foto analizada",
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .ampliableContenido("Foto analizada", activo = !analizando) {
+                            Image(
+                                bitmap = imagen,
+                                contentDescription = "Foto analizada",
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
                 )
                 if (analizando) {
                     Box(

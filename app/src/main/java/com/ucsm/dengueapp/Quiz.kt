@@ -78,6 +78,7 @@ fun PantallaQuiz(onVolver: () -> Unit) {
                     .fillMaxWidth()
                     .height(250.dp)
                     .clip(RoundedCornerShape(28.dp))
+                    .ampliable(foto.recurso, foto.titulo)
             ) {
                 Image(
                     painter = painterResource(foto.recurso),

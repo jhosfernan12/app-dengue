@@ -13,5 +13,5 @@ weighted avg      0.994     0.994     0.994       335
  [  0  68   0   0]
  [  0   1 102   0]
  [  0   0   0 103]]
-Larvas de prueba (fotos reales de celular): 0/0 reconocidas como Larva
+Larvas de prueba (fotos reales / de celular): 0/0 reconocidas como Larva
 Larvas de prueba (microscopio): 68/68 reconocidas como Larva

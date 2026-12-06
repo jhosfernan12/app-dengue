@@ -303,14 +303,16 @@ fun VisorGaleria(lista: List<ImagenGaleria>, inicio: Int, onCerrar: () -> Unit) 
                             .fillMaxWidth(),
                         contentAlignment = Alignment.Center
                     ) {
-                        Image(
-                            painter = painterResource(img.recurso),
-                            contentDescription = img.titulo,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(18.dp)),
-                            contentScale = ContentScale.Fit
-                        )
+                        ZoomBox(modifier = Modifier.fillMaxSize()) {
+                            Image(
+                                painter = painterResource(img.recurso),
+                                contentDescription = img.titulo,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .clip(RoundedCornerShape(18.dp)),
+                                contentScale = ContentScale.Fit
+                            )
+                        }
                     }
                     Spacer(Modifier.height(14.dp))
                     Text(

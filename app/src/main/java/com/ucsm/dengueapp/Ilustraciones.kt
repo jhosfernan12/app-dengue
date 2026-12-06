@@ -28,7 +28,8 @@ fun Ilustracion(@DrawableRes recurso: Int, descripcion: String) {
             .fillMaxWidth()
             .heightIn(min = 150.dp)
             .clip(RoundedCornerShape(24.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFFE3F0FE), Color(0xFFCFE4FB)))),
+            .background(Brush.linearGradient(listOf(Color(0xFFE3F0FE), Color(0xFFCFE4FB))))
+            .ampliable(recurso, descripcion),
         contentAlignment = Alignment.Center
     ) {
         Image(

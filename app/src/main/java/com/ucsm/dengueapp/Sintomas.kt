@@ -54,6 +54,7 @@ private fun TarjetaSintoma(s: SintomaFoto, modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(1.05f)
+                    .ampliable(s.foto, s.nombre)
             )
             Text(
                 s.nombre,

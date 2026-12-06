@@ -114,6 +114,11 @@ private fun FotoConPie(foto: FotoDef, modifier: Modifier = Modifier) {
             .aspectRatio(foto.relacion)
             .clip(RoundedCornerShape(14.dp))
             .background(foto.colorPanel)
+            .let { m ->
+                if (foto.local != 0) m.ampliable(foto.local, foto.pie, activo = hayFoto)
+                else if (foto.url != null) m.ampliableUrl(foto.url, foto.pie, activo = hayFoto)
+                else m
+            }
     ) {
         if (!hayFoto) {
             Column(

@@ -136,6 +136,7 @@ private fun TarjetaZona(zona: ZonaCriadero, revisada: Boolean, onCambio: (Boolea
                 modifier = Modifier
                     .size(96.dp)
                     .clip(RoundedCornerShape(16.dp))
+                    .ampliable(zona.foto, zona.titulo)
             )
             Column(
                 modifier = Modifier.weight(1f),
